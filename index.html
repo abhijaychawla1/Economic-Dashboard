@@ -1,132 +1,309 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Futures Economic Calendar Dashboard v2</title>
+<title>Futures Macro Dashboard · Week of Dec 7, 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-:root{--bg:#0b1220;--card:#131c2e;--card2:#1a2540;--txt:#e6ecf7;--mut:#8d9bb8;--bd:#25324f;--acc:#4da3ff;--inf:#ff5fa2;--job:#ff9a3c;--biz:#2ed3a0;--con:#9b8cff;--gro:#9aa5b8;--fed:#4da3ff}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt)}
-header{padding:26px 32px 10px;background:linear-gradient(135deg,#10203f,#0b1220)}h1{margin:0;font-size:26px}.sub{color:var(--mut);margin-top:6px;font-size:14px}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 32px;position:sticky;top:0;background:#0b1220ee;z-index:5;border-bottom:1px solid var(--bd)}
-nav button{background:var(--card);color:var(--mut);border:1px solid var(--bd);padding:9px 16px;border-radius:999px;cursor:pointer;font-size:14px}
-nav button.on{background:var(--acc);color:#04101f;font-weight:700;border-color:var(--acc)}
-main{padding:22px 32px;max-width:1300px;margin:auto}section{display:none}section.on{display:block}
-.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
-.kpi b{display:block;font-size:22px;margin-top:4px}.kpi span{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-h2{margin:22px 0 10px;font-size:19px}h3{margin:0 0 8px;font-size:16px}p,li{line-height:1.55;font-size:14px;color:#cdd6e8}
-.Inflation{--c:var(--inf)}.Jobs{--c:var(--job)}.Business{--c:var(--biz)}.Consumer{--c:var(--con)}.Growth{--c:var(--gro)}.Fed{--c:var(--fed)}
-.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;color:#06101e;background:var(--c)}
-.bar{height:12px;border-radius:6px;background:#22304f;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#7be0ff)}
-.row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}.row label{width:90px;color:var(--mut)}.row .bar{flex:1}.row em{width:48px;font-style:normal;text-align:right}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tools input,.tools select{background:var(--card);color:var(--txt);border:1px solid var(--bd);padding:9px 12px;border-radius:10px;font-size:14px}
-.rel{border-left:5px solid var(--c);cursor:pointer}.rel:hover{background:var(--card2)}.rel .top{display:flex;justify-content:space-between;align-items:center}
-.rel .meta{color:var(--mut);font-size:12px;margin:6px 0}.rel .more{display:none;margin-top:10px;border-top:1px solid var(--bd);padding-top:10px}.rel.open .more{display:block}
-.imp{font-size:12px;color:var(--mut)}.dots{letter-spacing:2px;color:var(--c)}
-.tl{position:relative;margin:20px 0 10px;padding-left:22px;border-left:3px solid var(--bd)}.tl div{position:relative;margin-bottom:16px;font-size:14px;color:#cdd6e8}
-.tl div:before{content:"";position:absolute;left:-30px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--acc))}.tl b{color:var(--txt)}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--mut)}
-.toggle{display:flex;gap:8px;margin-bottom:12px}.toggle button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--txt);cursor:pointer;font-size:14px}.toggle button.on{border-color:var(--acc);background:#16305a}
-.up{color:#35e08b;font-weight:700}.dn{color:#ff6b6b;font-weight:700}
-.chk{display:flex;gap:10px;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--bd);margin-bottom:8px;cursor:pointer;font-size:14px}.chk.done{opacity:.5;text-decoration:line-through}
-.warn{border-left:5px solid #ffcc4d}small{color:var(--mut)}.slider{width:100%}.wbox{min-height:120px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--bd)}
-.stamp{display:inline-block;margin-top:8px;font-size:12px;background:#16305a;border-radius:8px;padding:4px 10px;color:#9cc9ff}
+:root{--bg:#0b0f17;--card:#131a26;--card2:#1a2333;--line:#243045;--tx:#e6ebf2;--mut:#93a1b5;--acc:#4f8cff;--red:#ff5c6c;--org:#ffa940;--grn:#3ddc97;--ylw:#ffd666;--pur:#b37feb;--cyn:#36cfc9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,Segoe UI,Inter,Roboto,sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#101827,#0b0f17)}
+h1{font-size:20px;margin:0}h1 small{color:var(--mut);font-weight:400;font-size:13px;display:block}
+.clocks{display:flex;gap:8px;flex-wrap:wrap}.clk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;min-width:92px}.clk b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.clk.on{border-color:var(--grn)}.clk.on i{color:var(--grn)}.clk i{font-style:normal;color:var(--mut);font-size:11px}
+nav{display:flex;gap:4px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{background:none;border:1px solid transparent;color:var(--mut);padding:8px 13px;border-radius:8px;cursor:pointer;white-space:nowrap;font-size:14px}
+nav button.act{background:var(--card2);color:var(--tx);border-color:var(--line)}nav button:hover{color:var(--tx)}
+main{padding:20px;max-width:1300px;margin:auto}section{display:none}section.act{display:block}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.card h3{margin:0 0 8px;font-size:16px}.card h2{margin:0 0 10px;font-size:18px}
+.stat .k{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.05em}.stat .v{font-size:26px;font-weight:700}.stat .s{color:var(--mut);font-size:13px}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.t1{background:#ff5c6c22;color:var(--red)}.t2{background:#ffa94022;color:var(--org)}.t3{background:#3ddc9722;color:var(--grn)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase}
+tr.today{background:#4f8cff14}.mut{color:var(--mut)}.up{color:var(--grn)}.dn{color:var(--red)}
+.banner{border-radius:14px;padding:16px 18px;background:linear-gradient(90deg,#2a1520,#131a26);border:1px solid #5a2433;margin-bottom:14px}
+.cd{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums}
+input,select{background:var(--card2);border:1px solid var(--line);color:var(--tx);padding:8px 10px;border-radius:8px;font-size:14px}
+label{font-size:13px;color:var(--mut);display:block;margin:6px 0 3px}
+.btn{background:var(--acc);border:0;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600}.btn.g{background:var(--card2);border:1px solid var(--line)}
+.sc{border-left:4px solid var(--line);padding:10px 12px;background:var(--card2);border-radius:8px;margin-bottom:8px}
+.sc.h{border-color:var(--red)}.sc.c{border-color:var(--grn)}.sc.n{border-color:var(--acc)}.sc.m{border-color:var(--ylw)}
+.chk label{display:flex;gap:8px;color:var(--tx);font-size:14px;padding:5px 0;cursor:pointer}
+.bar{height:10px;background:var(--card2);border-radius:6px;overflow:hidden}.bar>div{height:100%}
+.tv{height:520px}.tvs{height:440px}
+.src{font-size:12px;color:var(--mut)}.src a{color:var(--acc)}
+.rel{cursor:pointer}.rel .more{display:none;margin-top:8px;font-size:13px;color:var(--mut)}.rel.open .more{display:block}
+.tog{display:flex;gap:6px;margin-bottom:12px}
+footer{padding:20px;text-align:center;color:var(--mut);font-size:12px}
 </style></head><body>
-<header><h1>📈 Economic Calendar Command Center <small>v2 · Live</small></h1>
-<div class="sub">NQ / ES futures and prop-firm traders · times Eastern · static content last updated <b>Dec 3, 2026</b></div></header>
+<header><h1>Futures Macro Dashboard <small>NQ / ES day-trader edition · Updated Mon Dec 7, 2026 · v3</small></h1>
+<div class="clocks" id="clocks"></div></header>
 <nav id="nav"></nav>
 <main>
-<section id="overview" class="on">
- <div class="grid g4">
-  <div class="card kpi"><span>Fed Chair</span><b>Kevin Warsh</b><small>Fed funds 3.75–4.00% after Sept hike (as of last check)</small></div>
-  <div class="card kpi"><span>Next NFP</span><b>Fri Dec 4 · 8:30</b><small>Consensus ~+90K, unemployment ~4.1%</small></div>
-  <div class="card kpi"><span>FOMC decision</span><b>Wed Dec 9 · 2:00</b><small>Presser 2:30 · includes projections</small></div>
-  <div class="card kpi"><span>CPI</span><b>Thu Dec 10 · 8:30</b><small>Day after FOMC</small></div>
- </div>
- <h2>Core idea</h2>
- <div class="grid g2"><div class="card"><h3>Why data moves NQ/ES</h3><p>Data shifts Fed-rate expectations, which move yields, which change the discount rate on future earnings. NQ (mega-cap growth) is usually the higher-beta way to express a rates surprise. Price reacts to <b>actual vs. consensus</b>, not the raw number.</p></div>
- <div class="card"><h3>Six groups</h3><p><span class="pill Inflation">Inflation</span> CPI, PPI, PCE &nbsp;<span class="pill Jobs">Jobs</span> NFP, JOLTS, ADP, Claims<br><br><span class="pill Business">Business</span> ISM, S&amp;P PMI, regional Fed &nbsp;<span class="pill Consumer">Consumer</span> Retail, UMich, Conf. Board<br><br><span class="pill Growth">Growth</span> GDP &nbsp;<span class="pill Fed">Fed</span> FOMC, presser, minutes</p></div></div>
- <h2>Avg S&amp;P move on release day <small>(illustrative)</small></h2><div class="card" id="bars"></div>
+
+<!-- THIS WEEK -->
+<section id="week" class="act">
+<div class="banner"><div class="mut" style="font-size:13px">NEXT TIER-1 EVENT</div><div style="display:flex;flex-wrap:wrap;gap:20px;align-items:baseline"><div class="cd" id="cd">--</div><div id="cdname" style="font-size:18px;font-weight:600"></div></div>
+<div class="mut" style="font-size:13px;margin-top:4px">Prop-firm blackout typically ±2 min around this print. Check your own firm's rules.</div></div>
+<div class="grid g4">
+<div class="card stat"><div class="k">Fed funds now</div><div class="v">3.75–4.00%</div><div class="s">Hike to 4.00–4.25% ~95%+ priced</div></div>
+<div class="card stat"><div class="k">Nov NFP (Fri)</div><div class="v dn">−6K</div><div class="s">vs ~+86–90K expected · UR 4.0%</div></div>
+<div class="card stat"><div class="k">10Y yield</div><div class="v">~5.01%</div><div class="s">from 5.07% pre-NFP</div></div>
+<div class="card stat"><div class="k">VIX (Fri close)</div><div class="v up" style="color:var(--org)">21.73</div><div class="s">+17.7% on the day</div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Week schedule: Dec 7 – 16 (all ET)</h2>
+<table id="sched"><thead><tr><th>Date</th><th>Time</th><th>Event</th><th>Impact</th><th>Forecast</th><th>Prior</th><th>Day-trader note</th></tr></thead><tbody></tbody></table>
+<p class="src">Sources: <a href="https://admiralmarkets.com/analytics/traders-blog/fed-rate-decision-december-2026-preview">Admirals FOMC preview</a> · <a href="https://admiralmarkets.com/education/articles/fundamental-analysys/us-cpi-preview-10-december-2026">Admirals CPI preview</a> · <a href="https://finance.yahoo.com/economy/articles/look-economic-data-week-june-182922160.html">Yahoo Finance week ahead</a>. Forecasts change, so re-check them on the morning of each release.</p></div>
+<div class="card" style="margin-top:14px"><h2>The week in one paragraph</h2>
+<p>This is the biggest week of December. <b>Wednesday's FOMC</b> is expected to hike 25bp. Because that's priced in, the market will trade the <b>dot plot</b> (how many 2027 hikes) and Warsh's tone at 2:30. <b>Thursday's CPI</b> lands 18 hours later and can confirm or reverse the Fed reaction. The labor market just cracked (−6K, −78K revisions) while inflation is still ~3.7%. That's a <b>stagflation-flavored setup</b>, so watch both "good news is bad" and "growth scare" reactions. NQ is already fragile from Friday's AI selloff, so expect it to move more than ES.</p></div>
 </section>
 
-<section id="live"><h2>🔴 Live market data</h2>
-<p><small>Widgets are from TradingView's free embeds and load from the internet. Quotes may be delayed. If a widget is blank, refresh, disable ad/tracker blockers, or swap the symbol in the code.</small></p>
-<div class="wbox" id="w_tape"></div>
-<h2>Economic calendar (US · all importance levels)</h2><div class="wbox" id="w_cal" style="height:560px"></div>
-<div class="grid g2"><div><h2>Chart</h2><div class="wbox" id="w_chart" style="height:480px"></div></div>
-<div><h2>Market news</h2><div class="wbox" id="w_news" style="height:480px"></div></div></div></section>
+<!-- RECAP -->
+<section id="recap">
+<div class="grid g2">
+<div class="card"><h2>Nov Jobs Report (Fri Dec 4): results log</h2>
+<table><thead><tr><th>Metric</th><th>Actual</th><th>Expected</th><th>Prior</th><th>Read</th></tr></thead><tbody>
+<tr><td>Nonfarm payrolls</td><td class="dn"><b>−6K</b></td><td>+86K to +90K</td><td>+144K (rev.)</td><td class="dn">Big miss</td></tr>
+<tr><td>Sep+Oct revisions</td><td class="dn">−78K</td><td>—</td><td>—</td><td class="dn">Weak</td></tr>
+<tr><td>Unemployment rate</td><td>4.0%</td><td>4.1%</td><td>4.1%</td><td class="up">Better</td></tr>
+<tr><td>Avg hourly earnings m/m</td><td>+0.2%</td><td>higher</td><td>+0.4%</td><td class="up">Cooler wages</td></tr>
+<tr><td>Manufacturing jobs</td><td>+13K</td><td>—</td><td>+20K</td><td>Steady</td></tr>
+<tr><td>Leisure & hospitality</td><td class="dn">−31K</td><td>—</td><td>−11K</td><td class="dn">Weak</td></tr>
+</tbody></table>
+<p class="src"><a href="https://www.bls.gov/news.release/empsit.nr0.htm">BLS</a> · <a href="https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html">CNBC</a> · <a href="https://www.ftportfolios.com/Commentary/EconomicResearch/2026/12/4/nonfarm-payrolls-declined-6,000-in-november">First Trust</a></p></div>
+<div class="card"><h2>How markets reacted Friday</h2><canvas id="reactChart" height="220"></canvas>
+<p style="font-size:14px"><b>Lesson:</b> a "soft" jobs print should be bullish in a hiking regime, because yields fell. But NQ dropped about 2.6% because of an <b>AI selloff</b> (Nvidia −7.8%, OpenAI revenue report). <b>The macro print isn't the only driver.</b> Yields only took a second leg lower after the cash open, as tech sold off.</p>
+<p class="src"><a href="https://apnews.com/article/stocks-markets-bitcoin-rates-oil-241e864d287230b0b68d809d508db46d">AP</a> · <a href="http://www.swissinfo.ch/eng/stocks-tumble-on-tech-worries,-weak-payrolls-data:-markets-wrap/92485213">Bloomberg via swissinfo</a> · <a href="https://www.morningstar.com/news/marketwatch/20261204222/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report">MarketWatch</a></p></div>
+<div class="card"><h2>Earlier: ISM Services (Thu Dec 3)</h2>
+<table><tbody><tr><td>Headline</td><td class="up"><b>55.8</b></td><td class="mut">vs 54.5 exp.</td></tr><tr><td>New orders</td><td class="up">61.9</td><td class="mut">highest since Dec 2021</td></tr><tr><td>Employment</td><td class="dn">48.9</td><td class="mut">contraction (foreshadowed NFP)</td></tr><tr><td>Prices</td><td style="color:var(--org)">68.5</td><td class="mut">from 73.0, still hot</td></tr></tbody></table>
+<p style="font-size:14px">The employment subindex in contraction was an early warning for Friday's miss.</p></div>
+<div class="card"><h2>Scorecard: data surprises so far</h2>
+<div id="score"></div></div>
+</div></section>
 
-<section id="week"><h2>This week &amp; next</h2>
-<p><small>Dates confirmed from calendars on Dec 3. Consensus changes, so recheck before trading.</small></p>
-<div class="card"><table><tr><th>Date (ET)</th><th>Event</th><th>Detail</th></tr>
-<tr><td>Thu Dec 3 · 10:00</td><td><span class="pill Business">ISM Services</span></td><td><b>Released: 55.8</b> vs. 54.5 expected and 54.5 prior. New orders 61.9, employment 48.9 (contraction), prices 68.5 (from 73.0).</td></tr>
-<tr><td>Fri Dec 4 · 8:30</td><td><span class="pill Jobs">NFP (Nov)</span></td><td>Forecast ~+90K (range ~75K–100K), prior +165K; unemployment ~4.1%. <b>Tier-1: prop blackout likely.</b></td></tr>
-<tr><td>Fri Dec 4 · 10:00</td><td><span class="pill Consumer">UMich prelim</span></td><td>Forecast ~53; watch inflation expectations.</td></tr>
-<tr><td>Tue–Wed Dec 8–9</td><td><span class="pill Fed">FOMC</span></td><td>Decision Dec 9 at 2:00, presser 2:30, with projections. One preview expects a hike; a hold would be the surprise.</td></tr>
-<tr><td>Thu Dec 10 · 8:30</td><td><span class="pill Inflation">CPI (Nov)</span></td><td>Prior: +0.4% headline, +0.3% core. <b>Tier-1.</b></td></tr>
-<tr><td>Tue Dec 15 · 8:30</td><td><span class="pill Inflation">PPI</span></td><td>—</td></tr>
-<tr><td>Wed Dec 16 · 8:30</td><td><span class="pill Consumer">Retail Sales</span></td><td>—</td></tr></table></div>
-<h2>Results log</h2><div class="card"><p><b>ISM Services (Nov):</b> beat. Strong orders, weak jobs component, high prices. A mixed read for the Fed: growth strong, hiring soft, inflation pressure sticky.</p><span class="stamp">Add each new result here weekly</span></div></section>
+<!-- FED WATCH -->
+<section id="fed">
+<div class="grid g2">
+<div class="card"><h2>FOMC Wed Dec 9: market-implied odds</h2><canvas id="fedChart" height="220"></canvas>
+<p class="src">Snapshot Dec 7 from <a href="https://centralbank.watch/federal-reserve/fomc-2026-12-09/">centralbank.watch</a> (+25bp 97.2%, hold 2.8%). CME FedWatch on Dec 4 after NFP: +25bp 94.6%, +50bp 5.4% (<a href="https://admiralmarkets.com/analytics/traders-blog/fed-rate-decision-december-2026-preview">Admirals</a>). Check the live <a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html">CME FedWatch</a> before 2pm.</p></div>
+<div class="card"><h2>What actually moves NQ/ES Wednesday</h2>
+<div class="sc h"><b>1. Hike size.</b> 25bp is priced. <b>50bp = hawkish shock</b> (Waller floated it). A <b>hold = dovish shock</b>, more likely after the weak NFP.</div>
+<div class="sc m"><b>2. Dot plot (SEP).</b> September median was 4.1% for 2026 and 2027. Markets price about 2–3 more hikes into 2027. A higher 2027 dot is hawkish.</div>
+<div class="sc n"><b>3. Dissents.</b> In October Cook and Hammack dissented hawkish. Dovish dissents now would signal that the cycle is ending.</div>
+<div class="sc c"><b>4. Warsh at 2:30.</b> He avoids forward guidance, so tone matters. Watch how he treats the jobs miss: a "one-off" read is hawkish, while "monitoring closely" is dovish.</div>
+<p class="src"><a href="https://www.jpmorgan.com/insights/markets-and-economy/economy/will-the-federal-reserve-hike-rates-at-december-2026-fomc-meeting">J.P. Morgan</a> · <a href="https://www.stocktitan.net/articles/fed-rate-decision-december-2026-preview">StockTitan</a> · <a href="https://www.marketsunpacked.com/2026/11/fed-december-2026-meeting-will-rates.html?m=1">Markets Unpacked</a></p></div>
+<div class="card"><h2>FOMC day timeline</h2><table><tbody>
+<tr><td><b>Before 1:45</b></td><td>Range compresses. Avoid new trades and flatten for prop rules.</td></tr>
+<tr><td><b>2:00:00</b></td><td>Statement + dots. First spike is algos reading the headline rate and dots.</td></tr>
+<tr><td><b>2:00–2:10</b></td><td>Digest of the dots. A frequent fake-out zone.</td></tr>
+<tr><td><b>2:30</b></td><td>Warsh presser. Can fully reverse the 2:00 move.</td></tr>
+<tr><td><b>3:00–4:00</b></td><td>Trend often sets into the close. Usually the cleaner trade.</td></tr>
+</tbody></table></div>
+<div class="card"><h2>Forecaster views on the path</h2><table><thead><tr><th>Who</th><th>View</th></tr></thead><tbody>
+<tr><td>Reuters poll (93)</td><td>All expect +25bp; 52 see another hike after Dec</td></tr>
+<tr><td>Goldman Sachs</td><td>Dec hike, March hike, first cut Dec 2027</td></tr>
+<tr><td>JPMorgan</td><td>Hikes Dec, Jan, Mar</td></tr>
+<tr><td>BofA / TD</td><td>Three hikes total → 4.50–4.75%</td></tr>
+</tbody></table><p class="src"><a href="https://admiralmarkets.com/analytics/traders-blog/warsh-press-conference-preview-december-9-2026">Admirals</a> · <a href="https://finance.yahoo.com/economy/policy/articles/fed-expected-raise-rates-december-100321318.html">Yahoo Finance</a>. Most of these views came before the weak NFP.</p></div>
+</div></section>
 
-<section id="explorer"><div class="tools"><input id="q" placeholder="Search (CPI, jobs, 10:00...)"><select id="g"><option>All</option><option>Inflation</option><option>Jobs</option><option>Business</option><option>Consumer</option><option>Growth</option><option>Fed</option></select><select id="im"><option value="0">Any impact</option><option value="4">High only</option><option value="3">Medium+</option></select></div>
-<div class="grid g2" id="cards"></div><small>Click a card to expand. Impact is my rough 1–5 rating; it changes with market regime.</small></section>
+<!-- CPI -->
+<section id="cpi">
+<div class="grid g2">
+<div class="card"><h2>Nov CPI (Thu Dec 10, 8:30): consensus</h2>
+<table><thead><tr><th>Measure</th><th>Consensus</th><th>Prior</th></tr></thead><tbody>
+<tr><td>Headline m/m</td><td><b>0.0% to −0.1%</b></td><td>+0.4%</td></tr>
+<tr><td>Core m/m</td><td><b>+0.2%</b></td><td>+0.3% (3 months straight)</td></tr>
+<tr><td>Headline y/y</td><td>3.7%</td><td>3.7% (Sep)</td></tr>
+<tr><td>Core y/y</td><td>2.9%</td><td>2.6% (Sep)</td></tr>
+</tbody></table><canvas id="cpiChart" height="180" style="margin-top:10px"></canvas>
+<p class="src"><a href="https://admiralmarkets.com/education/articles/fundamental-analysys/us-cpi-preview-10-december-2026">Admirals / U.S. Bank, Bloomberg median</a> · <a href="https://kalshi.com/economics/cpi-predictions">Kalshi</a>. Continuum Economics is a hot outlier with core at +0.3%.</p></div>
+<div class="card"><h2>CPI scenario map for NQ/ES</h2>
+<div class="sc h"><b>HOT</b>: core ≥0.3% or core y/y ≥3.0%. Yields up, NQ hit hardest, and the market prices a January hike. Bearish.</div>
+<div class="sc n"><b>IN LINE</b>: core 0.2%, headline 0.0/−0.1%. Focus returns to Wednesday's dots, so expect a choppy, two-way day.</div>
+<div class="sc c"><b>SOFT</b>: core ≤0.1%, headline negative. Yields fall, which supports a relief rally, especially if Wednesday was hawkish.</div>
+<div class="sc m"><b>MIXED</b>: soft m/m with high y/y from base effects. The first move often reverses, so wait for the 5–15m candle.</div>
+<p style="font-size:14px"><b>Key twist:</b> CPI comes the morning after FOMC. If Warsh was hawkish and CPI is soft, expect a sharp reversal higher. If Warsh was dovish and CPI is hot, the Fed rally can unwind fast. Don't hold Wednesday's trade into Thursday 8:30.</p></div>
+</div></section>
 
-<section id="day"><h2>A typical release day (ET)</h2><div class="card"><div class="tl">
-<div style="--c:var(--mut)"><b>Pre-8:30</b> – desks position into consensus; ES depth can fall by more than half in final minutes.</div>
-<div style="--c:var(--biz)"><b>8:15 ADP</b> – NFP warm-up.</div>
-<div style="--c:var(--inf)"><b>8:30:00 CPI / PPI / NFP / Claims / Retail / GDP</b> – book thins, spreads widen to ~2 ticks, spike in seconds.</div>
-<div style="--c:var(--mut)"><b>8:30–9:00</b> – spreads normalize in ~30–90 sec; wait for the first 5–15 min candle.</div>
-<div style="--c:var(--biz)"><b>9:30 cash open</b> – pre-market reaction holds or fails.</div>
-<div style="--c:var(--biz)"><b>10:00 ISM, JOLTS, UMich, Conf. Board</b> – mid-morning trend changers. (S&amp;P PMI 9:45.)</div>
-<div style="--c:var(--fed)"><b>2:00 FOMC statement / minutes</b> – violent first move.</div>
-<div style="--c:var(--fed)"><b>2:30 Press conference</b> – can fully reverse 2:00. Warsh is a relatively new chair, so past patterns may not hold.</div></div></div>
-<h2>Monthly rhythm (approximate)</h2><div class="card"><table><tr><th>Week</th><th>Typical releases</th></tr>
-<tr><td>1</td><td>ISM Mfg · JOLTS · ADP · ISM Services · Claims · <b>NFP</b> · UMich prelim</td></tr>
-<tr><td>2</td><td><b>CPI</b> · PPI · Claims</td></tr><tr><td>3</td><td>Retail Sales · UMich final · regional Fed · FOMC (8x/yr)</td></tr>
-<tr><td>4</td><td>Core PCE · GDP · Conf. Board · FOMC minutes · S&amp;P flash PMI</td></tr></table></div></section>
+<!-- LIVE -->
+<section id="live">
+<div class="card" style="padding:0;overflow:hidden;margin-bottom:14px"><div id="tv-tape"></div></div>
+<div class="grid g2">
+<div class="card"><h3>Chart (change the symbol inside the widget, e.g. CME_MINI:NQ1!)</h3><div class="tv" id="tv-chart"></div></div>
+<div class="card"><h3>US Economic Calendar (live)</h3><div class="tv" id="tv-cal"></div></div>
+<div class="card"><h3>Market news</h3><div class="tv" id="tv-news"></div></div>
+<div class="card"><h3>10Y Yield (bond market = Fed expectations)</h3><div class="tvs" id="tv-tnx"></div></div>
+<div class="card"><h3>Dollar Index (DXY)</h3><div class="tvs" id="tv-dxy"></div></div>
+<div class="card"><h3>VIX (fear gauge)</h3><div class="tvs" id="tv-vix"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Quick links</h3>
+<p><a style="color:var(--acc)" href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" target="_blank">CME FedWatch</a> · <a style="color:var(--acc)" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank">Fed calendar</a> · <a style="color:var(--acc)" href="https://www.bls.gov/schedule/news_release/" target="_blank">BLS release schedule</a> · <a style="color:var(--acc)" href="https://www.forexfactory.com/calendar" target="_blank">ForexFactory calendar</a> · <a style="color:var(--acc)" href="https://kalshi.com/economics/cpi-predictions" target="_blank">Kalshi CPI odds</a></p>
+<p class="src">Widgets are free TradingView embeds and quotes may be delayed. Don't use them for execution. If a widget is blank, turn off your ad blocker for this page.</p></div>
+</section>
 
-<section id="regime"><h2>Same data, different reaction</h2>
-<div class="toggle"><button id="r1" class="on">🔥 Inflation-fear regime</button><button id="r2">❄️ Growth-scare regime</button></div>
-<div class="card"><table id="rt"></table></div>
-<div class="card warn" style="margin-top:12px"><p>With the Fed having hiked this year and inflation still above target, the market leans inflation-fear. That's a judgment, so check what's actually being traded.</p></div></section>
+<!-- EXPLORER -->
+<section id="explore">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input id="q" placeholder="Search releases…" style="flex:1;min-width:200px"><select id="fg"><option value="">All groups</option></select><select id="fi"><option value="">All impact</option><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option></select></div>
+<div class="grid g3" id="rels"></div>
+<div class="card" style="margin-top:14px"><h3>Relative impact on ES (illustrative)</h3><canvas id="impChart" height="110"></canvas><p class="src">Ranking synthesized from <a href="https://tradedupe.com/economic-calendar">TradeDupe</a> and <a href="https://www.cmegroup.com/content/dam/cmegroup/education/files/Economic-Indicators-WhitePaper.pdf">CME research</a>. Scores are my own estimate, not measured data.</p></div>
+</section>
 
-<section id="prop"><h2>Prop firm news rules</h2>
-<p>Of 31 futures firms surveyed (Oct 25, 2026), 14 restrict news trading, usually on funded accounts only. <b>Always read your current rulebook.</b></p>
-<div class="tools"><input id="pq" placeholder="Filter firm..."></div><div class="card"><table id="pt"></table></div>
-<h2>Typical breach outcomes</h2><div class="grid g4"><div class="card"><h3>Profit voided</h3><p>Profit on the trade is removed.</p></div><div class="card"><h3>Position closed</h3><p>Closed with profit deducted.</p></div><div class="card"><h3>Hard breach</h3><p>Account fails.</p></div><div class="card"><h3>Hold-through</h3><p>Often allowed if you place no orders in the window.</p></div></div>
-<p><small>Firm details last checked in October. Verify before relying.</small></p></section>
+<!-- REGIME -->
+<section id="regime">
+<div class="tog"><button class="btn" data-r="inf">Inflation-fear regime</button><button class="btn g" data-r="gro">Growth-scare regime</button><button class="btn g" data-r="stag">Stagflation (now?)</button></div>
+<div class="card"><p id="rdesc"></p><table id="rtab"><thead><tr><th>Surprise</th><th>Yields</th><th>NQ/ES reaction</th><th>Why</th></tr></thead><tbody></tbody></table></div>
+<p class="src">Regime tables are my own analysis of typical reactions, not guarantees.</p>
+</section>
 
-<section id="play"><h2>Playbook (click to check off)</h2><div id="pl"></div>
-<h2>Slippage calculator</h2><div class="card"><div class="row"><label>Contracts</label><input class="slider" type="range" id="ct" min="1" max="20" value="2"><em id="ctv"></em></div>
-<div class="row"><label>Ticks slip</label><input class="slider" type="range" id="tk" min="0" max="12" value="4"><em id="tkv"></em></div>
-<div class="row"><label>Contract</label><select id="ctr" style="background:var(--card2);color:var(--txt);padding:8px;border-radius:8px"><option value="12.5">ES ($12.50/tick)</option><option value="5">NQ ($5/tick)</option><option value="1.25">MES ($1.25/tick)</option><option value="0.5">MNQ ($0.50/tick)</option></select></div>
-<h3 id="cost"></h3><small>Per side, market-order entry. Exit slippage doubles it.</small></div></section>
+<!-- PROP -->
+<section id="prop">
+<div class="grid g2">
+<div class="card"><h2>News blackout windows (verified Oct 2026)</h2><table><thead><tr><th>Firm</th><th>Window</th><th>Applies to</th></tr></thead><tbody>
+<tr><td>MyFundedFutures</td><td>±2 min</td><td>Funded</td></tr><tr><td>TradeDay</td><td>±2 min</td><td>Funded</td></tr><tr><td>Alpha Futures</td><td>±2 min</td><td>Funded</td></tr><tr><td>GOAT</td><td>±2 min</td><td>Funded</td></tr><tr><td>Take Profit Trader</td><td>±1 min</td><td>Funded</td></tr><tr><td>PropShop</td><td>±3 min</td><td>Varies</td></tr></tbody></table>
+<p class="src"><a href="https://www.proptraderz.com/prop-firm-news-trading-rules/">PropTraderz survey</a>. Rules change often, so confirm in your firm's current rulebook.</p></div>
+<div class="card"><h2>This week's restricted moments</h2><div id="blk"></div></div>
+<div class="card"><h2>Drawdown risk calculator</h2>
+<div class="grid g2" style="gap:8px"><div><label>Contract</label><select id="dc"><option value="20">NQ ($20/pt)</option><option value="50">ES ($50/pt)</option><option value="2">MNQ ($2/pt)</option><option value="5">MES ($5/pt)</option></select></div>
+<div><label>Contracts</label><input id="dn" type="number" value="1"></div><div><label>Expected news spike (pts)</label><input id="dp" type="number" value="80"></div><div><label>Trailing drawdown left ($)</label><input id="dd" type="number" value="2000"></div></div>
+<div id="dres" style="margin-top:12px"></div></div>
+<div class="card"><h2>Slippage cost calculator</h2>
+<div class="grid g2" style="gap:8px"><div><label>Contract</label><select id="sc2"><option value="5">NQ ($5/tick)</option><option value="12.5">ES ($12.50/tick)</option><option value="0.5">MNQ ($0.50/tick)</option><option value="1.25">MES ($1.25/tick)</option></select></div>
+<div><label>Contracts</label><input id="sn" type="number" value="2"></div><div><label>Slippage ticks (news: 4–8)</label><input id="st" type="number" value="6"></div><div><label>Round turns</label><input id="sr" type="number" value="1"></div></div>
+<div id="sres" style="margin-top:12px"></div></div>
+</div></section>
 
-<section id="fix"><h2>Fact check: Gemini vs. verified</h2><div class="card"><table><tr><th>Claim</th><th>Status</th></tr>
-<tr><td>Powell takes questions at the presser</td><td class="dn">Wrong, Kevin Warsh is Chair</td></tr>
-<tr><td>S&amp;P PMI "comes first"</td><td>Partly: flash near month-end, final early month; separate survey from ISM</td></tr>
-<tr><td>ISM "1st and 3rd business days"</td><td>Mfg 1st; Services ~3rd</td></tr>
-<tr><td>Growth reports "after 9:30 open"</td><td>Only 10:00 ones; Retail Sales/GDP are 8:30</td></tr>
-<tr><td>CPI, PCE, NFP, ADP, claims, UMich, FOMC times</td><td class="up">Consistent</td></tr></table></div>
-<p><small>Impact ratings, regime table and playbook are my analysis. Not financial advice.</small></p></section>
+<!-- PLAYBOOK -->
+<section id="play">
+<div class="grid g3">
+<div class="card chk"><h2>Before the print</h2><div data-k="b"></div></div>
+<div class="card chk"><h2>During (first 15 min)</h2><div data-k="d"></div></div>
+<div class="card chk"><h2>After</h2><div data-k="a"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Session map (ET)</h2><canvas id="sessChart" height="90"></canvas><p class="mut" style="font-size:13px">Asia opens 6pm (futures reopen), London 3am, NY data 8:30, cash open 9:30, 10:00 data, FOMC 2:00/2:30, cash close 4:00, futures halt 5–6pm.</p></div>
+<p class="mut" style="font-size:13px">Checkbox progress saves in your browser. <button class="btn g" id="rst">Reset checklist</button></p>
+</section>
+
+<!-- JOURNAL -->
+<section id="journal">
+<div class="grid g2">
+<div class="card"><h2>News-day trade journal</h2><p class="mut" style="font-size:13px">Saved only in this browser (nothing is uploaded). Log how you traded each release to find your edge.</p>
+<div class="grid g2" style="gap:8px"><div><label>Date</label><input id="jd" type="date"></div><div><label>Event</label><select id="je"><option>FOMC</option><option>CPI</option><option>NFP</option><option>PPI</option><option>Retail Sales</option><option>ISM</option><option>JOLTS</option><option>Claims</option><option>Other</option></select></div>
+<div><label>Instrument</label><select id="ji"><option>NQ</option><option>ES</option><option>MNQ</option><option>MES</option></select></div><div><label>P&L ($)</label><input id="jp" type="number"></div>
+<div><label>Approach</label><select id="ja"><option>Stood aside</option><option>Traded 2nd move</option><option>Faded spike</option><option>Held through</option><option>Chased spike</option></select></div><div><label>Followed plan?</label><select id="jf"><option>Yes</option><option>No</option></select></div></div>
+<label>Notes</label><input id="jn" style="width:100%"><p><button class="btn" id="jadd">Add entry</button> <button class="btn g" id="jexp">Export CSV</button></p></div>
+<div class="card"><h2>Your stats</h2><div id="jstats" class="mut">No entries yet.</div><canvas id="jChart" height="200"></canvas></div>
+</div>
+<div class="card" style="margin-top:14px"><table id="jtab"><thead><tr><th>Date</th><th>Event</th><th>Inst</th><th>Approach</th><th>Plan</th><th>P&L</th><th>Notes</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- FACT -->
+<section id="fact">
+<div class="card"><h2>Fact check & corrections log</h2><table><thead><tr><th>Claim</th><th>Status</th><th>Detail</th></tr></thead><tbody>
+<tr><td>"Powell takes questions at 2:30"</td><td class="dn">Wrong</td><td>Kevin Warsh is Fed Chair.</td></tr>
+<tr><td>"S&P Global PMI comes out first"</td><td style="color:var(--org)">Partly</td><td>The flash comes out late month; final versions are separate surveys from ISM.</td></tr>
+<tr><td>"ISM 1st and 3rd business days"</td><td style="color:var(--org)">Clarified</td><td>Manufacturing is the 1st business day; Services is about the 3rd.</td></tr>
+<tr><td>Dashboard v2: "Fed hiked Sept, held Oct"</td><td class="up">Correct</td><td>Range 3.75–4.00% since Sept 16 (<a style="color:var(--acc)" href="https://www.stocktitan.net/articles/fed-rate-decision-december-2026-preview">StockTitan</a>).</td></tr>
+<tr><td>v2 NFP consensus "+90K"</td><td class="up">Close</td><td>Final range +86K (Dow Jones) to +90K. Actual −6K.</td></tr>
+</tbody></table></div></section>
 </main>
+<footer>Educational dashboard, not financial advice. Forecasts and prop rules change, so verify before trading. Built Dec 7, 2026.</footer>
+
 <script>
-const D=[["Inflation","CPI","Prices households pay","~2nd week · 8:30","Core CPI is the focus. Spike then frequent fade/reversal.",5],["Inflation","PPI","Producer (wholesale) prices","After CPI · 8:30","Leading indicator for CPI; can cause intraday reversals.",3],["Inflation","Core PCE","Fed's preferred gauge (2% target)","Month-end · 8:30","Heavy FOMC weight; less shock than CPI.",4],["Jobs","NFP","Jobs added + unemployment + wages","1st Friday · 8:30","Highest-volatility print; headline, unemployment and wages can disagree.",5],["Jobs","JOLTS","Job openings + quits","Early month Tue · 10:00","Lagging but Fed-watched.",3],["Jobs","ADP","Private payroll estimate","Wed before NFP · 8:15","NFP preview, imperfect.",2],["Jobs","Initial claims","Weekly new unemployment filings","Thursdays · 8:30","Minor unless it breaks range.",3],["Business","ISM Manufacturing","Purchasing-manager survey; 50 = line","1st business day · 10:00","Prices and employment subindexes matter.",3],["Business","ISM Services","Same survey for services","~3rd business day · 10:00","Heavier hitter of the two ISM reports.",4],["Business","S&P Global PMI","Separate PMI survey","Flash/final · 9:45","Different from ISM; can disagree.",2],["Business","Regional Fed","Empire, Philly, Richmond, Chicago","Mid/late month","Early reads.",2],["Consumer","Retail Sales","Retail receipts","Mid-month · 8:30","Watch core/control group.",3],["Consumer","UMich Sentiment","Consumer survey (prelim + final)","2nd & 4th Fri · 10:00","Inflation expectations are key.",3],["Consumer","Conference Board","Another consumer survey","Month-end · 10:00","Labor differential.",2],["Growth","GDP","Total output","Quarterly · 8:30","Advance estimate matters most.",3],["Fed","FOMC decision","Rate decision, statement, projections","8x/yr · 2:00 pm","Highest impact. Next: Dec 9.",5],["Fed","FOMC press conference","Chair Q&A","2:30 pm","Can reverse the 2:00 move.",5],["Fed","FOMC minutes","Debate record","3 weeks after · 2:00","Usually milder.",2]];
-const secs=[["overview","Overview"],["live","🔴 Live"],["week","This Week"],["explorer","Releases"],["day","Timeline"],["regime","Regimes"],["prop","Prop Rules"],["play","Playbook"],["fix","Fact Check"]];
-let liveLoaded=false;
-function widget(id,src,cfg){const box=document.getElementById(id);const w=document.createElement("div");w.className="tradingview-widget-container";w.style.height="100%";const inner=document.createElement("div");inner.className="tradingview-widget-container__widget";inner.style.height="100%";w.appendChild(inner);const s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/"+src;s.async=true;s.text=JSON.stringify(cfg);w.appendChild(s);box.appendChild(w)}
-function loadLive(){if(liveLoaded)return;liveLoaded=true;
-widget("w_tape","embed-widget-ticker-tape.js",{symbols:[{proName:"FOREXCOM:SPXUSD",title:"S&P 500"},{proName:"FOREXCOM:NSXUSD",title:"Nasdaq 100"},{proName:"TVC:US10Y",title:"US 10Y"},{proName:"TVC:DXY",title:"DXY"},{proName:"TVC:VIX",title:"VIX"}],colorTheme:"dark",isTransparent:true,displayMode:"adaptive",locale:"en"});
-widget("w_cal","embed-widget-events.js",{colorTheme:"dark",isTransparent:true,width:"100%",height:"100%",locale:"en",importanceFilter:"-1,0,1",countryFilter:"us"});
-widget("w_chart","embed-widget-advanced-chart.js",{autosize:true,symbol:"FOREXCOM:NSXUSD",interval:"5",timezone:"America/New_York",theme:"dark",style:"1",locale:"en",allow_symbol_change:true,support_host:"https://www.tradingview.com"});
-widget("w_news","embed-widget-timeline.js",{feedMode:"market",market:"index",colorTheme:"dark",isTransparent:true,displayMode:"regular",width:"100%",height:"100%",locale:"en"})}
-const nav=document.getElementById("nav");
-secs.forEach(([id,n],i)=>{const b=document.createElement("button");b.textContent=n;if(!i)b.className="on";b.onclick=()=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==id));[...nav.children].forEach(x=>x.className="");b.className="on";scrollTo(0,0);if(id=="live")loadLive()};nav.appendChild(b)});
-[["FOMC",1.8],["NFP",1.4],["CPI",1.2],["GDP",.9],["PCE",.7]].forEach(([n,v])=>bars.insertAdjacentHTML("beforeend",`<div class="row"><label>${n}</label><div class="bar"><i style="width:${v/1.8*100}%"></i></div><em>${v}%</em></div>`));
-function render(){const s=q.value.toLowerCase(),gg=g.value,m=+im.value;cards.innerHTML=D.filter(d=>(gg=="All"||d[0]==gg)&&d[5]>=m&&d.join(" ").toLowerCase().includes(s)).map(d=>`<div class="card rel ${d[0]}" onclick="this.classList.toggle('open')"><div class="top"><h3>${d[1]}</h3><span class="pill">${d[0]}</span></div><div>${d[2]}</div><div class="meta">🕒 ${d[3]}</div><div class="imp">Impact <span class="dots">${"●".repeat(d[5])}${"○".repeat(5-d[5])}</span></div><div class="more"><p>${d[4]}</p></div></div>`).join("")}
-[q,g,im].forEach(e=>e.oninput=render);render();
-const R=[["CPI/PCE/PPI hotter","dn","Bearish (more hikes / no cuts)","up","Mixed: relief if growth OK"],["NFP strong / low claims","dn","Often bearish (hike support)","up","Bullish (soft landing)"],["NFP weak","up","Can be bullish (less hawkish)","dn","Bearish (recession fear)"],["ISM prices high","dn","Bearish","dn","Bearish (stagflation)"],["ISM headline weak","up","Mild bullish","dn","Bearish"],["Retail sales strong","dn","Mild bearish","up","Bullish"],["UMich inflation exp. up","dn","Bearish","dn","Bearish"],["FOMC hawkish tone","dn","Bearish","dn","Bearish"]];
-function reg(k){rt.innerHTML="<tr><th>Surprise</th><th>NQ/ES reaction</th></tr>"+R.map(r=>`<tr><td>${r[0]}</td><td class="${r[k?3:1]}">${r[k?4:2]}</td></tr>`).join("");r1.className=k?"":"on";r2.className=k?"on":""}
-r1.onclick=()=>reg(0);r2.onclick=()=>reg(1);reg(0);
-const P=[["Alpha Futures","±2 min","Funded accounts","Holding through allowed"],["Atlas Funded","±1 min","Daily funded","Position closed, profit deducted"],["GOAT Funded","±2 min","Funded & Daily","No open/close/triggered orders"],["MyFundedFutures","±2 min","Sim Funded","FOMC, minutes, NFP, CPI, EIA"],["PropShop Trader","±3 min","All accounts","No new positions"],["Take Profit Trader","±1 min","PRO / PRO+","Flat, no working orders"],["TradeDay","±2 min","All accounts","Auto-flatten before Tier 1"],["Topstep","Not published","Funded","See risk rules"],["Lucid Trading","Not published","LucidDaily","Hard breach"],["FuturesElite","Not published","Funded","Trades voided"]];
-function pr(){const f=pq.value.toLowerCase();pt.innerHTML="<tr><th>Firm</th><th>Window</th><th>Applies to</th><th>Notes</th></tr>"+P.filter(p=>p.join(" ").toLowerCase().includes(f)).map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td></tr>`).join("")}pq.oninput=pr;pr();
-["Read your firm's CURRENT rulebook: window and covered events.","Mark CPI, NFP, FOMC days; reduce size or stand aside.","Be flat (or sized down) before the window; stops/targets must not trigger inside it.","Use limit orders around releases.","In the last 5 minutes before a print, watch the DOM.","Wait 30–90 sec for spreads, and for the first 5–15 min candle to close.","On FOMC days, don't marry the 2:00 move; 2:30 can reverse.","Know the regime: inflation fear or growth fear?","Compare slippage cost to your trailing drawdown buffer."].forEach(t=>pl.insertAdjacentHTML("beforeend",`<div class="chk" onclick="this.classList.toggle('done')">☑️ <span>${t}</span></div>`));
-function calc(){ctv.textContent=ct.value;tkv.textContent=tk.value;cost.textContent="Estimated slippage cost: $"+(ct.value*tk.value*ctr.value).toFixed(2)}[ct,tk,ctr].forEach(e=>e.oninput=calc);calc();
-</script></body></html>  
+const tabs=[["week","📅 This Week"],["live","🔴 Live"],["fed","🏦 Fed Watch"],["cpi","🔥 CPI Preview"],["recap","📊 Last Week Recap"],["explore","🔎 Release Explorer"],["regime","🔄 Regimes"],["prop","🛡️ Prop & Risk"],["play","✅ Playbook"],["journal","📓 Journal"],["fact","✔️ Fact Check"]];
+const nav=document.getElementById('nav');let liveLoaded=false;
+tabs.forEach(([id,l],i)=>{const b=document.createElement('button');b.textContent=l;if(!i)b.className='act';b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('act'));b.classList.add('act');document.querySelectorAll('section').forEach(s=>s.classList.toggle('act',s.id===id));if(id==='live'&&!liveLoaded){loadLive();liveLoaded=true}location.hash=id};nav.appendChild(b)});
+if(location.hash){const i=tabs.findIndex(t=>'#'+t[0]===location.hash);if(i>=0)nav.children[i].click()}
+
+// clocks
+function etParts(){const d=new Date();const f=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hour12:false,weekday:'short'}).formatToParts(d);const o={};f.forEach(p=>o[p.type]=p.value);return{h:+o.hour%24,m:+o.minute,wd:o.weekday}}
+function clocks(){const z=[["New York","America/New_York"],["London","Europe/London"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"]];const e=etParts();const t=e.h+e.m/60;
+const on={"Tokyo":(t>=19||t<4),"London":(t>=3&&t<11.5),"New York":(t>=9.5&&t<16),"Sydney":(t>=17||t<1)};
+document.getElementById('clocks').innerHTML=z.map(([n,tz])=>`<div class="clk ${on[n]&&e.wd!=='Sat'?'on':''}"><i>${n} ${on[n]?'● open':''}</i><b>${new Date().toLocaleTimeString('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit'})}</b></div>`).join('')}
+clocks();setInterval(clocks,20000);
+
+// schedule
+const ev=[
+["2026-12-07T00:00","Mon Dec 7","—","Quiet day · Fed blackout period","t3","—","—","Light data; AI/tech headlines dominate"],
+["2026-12-08T06:00","Tue Dec 8","6:00","NFIB small business","t3","—","—","Minor"],
+["2026-12-09T14:00","Wed Dec 9","2:00 PM","FOMC decision + dots (SEP)","t1","+25bp → 4.00–4.25%","Hold (Oct)","Trade the dots, not the hike"],
+["2026-12-09T14:30","Wed Dec 9","2:30 PM","Warsh press conference","t1","—","—","Can reverse 2:00 move"],
+["2026-12-10T08:30","Thu Dec 10","8:30 AM","CPI (Nov) + Jobless claims","t1","Core +0.2% m/m · Head 0.0/−0.1%","Core +0.3% · Head +0.4%","Day after Fed = double volatility"],
+["2026-12-15T08:30","Tue Dec 15","8:30 AM","PPI (Nov)","t2","check calendar","—","Can confirm/deny CPI"],
+["2026-12-16T08:30","Wed Dec 16","8:30 AM","Retail Sales (Nov)","t2","check calendar","—","Watch control group"]];
+const tb=document.querySelector('#sched tbody');const today=new Date().toISOString().slice(0,10);
+ev.forEach(e=>{tb.innerHTML+=`<tr class="${e[0].slice(0,10)===today?'today':''}"><td>${e[1]}</td><td>${e[2]}</td><td><b>${e[3]}</b></td><td><span class="pill ${e[4]}">${e[4]==='t1'?'Tier 1':e[4]==='t2'?'Tier 2':'Tier 3'}</span></td><td>${e[5]}</td><td>${e[6]}</td><td class="mut">${e[7]}</td></tr>`});
+// countdown (ET = UTC-5 in Dec)
+const t1=ev.filter(e=>e[4]!=='t3').map(e=>({t:new Date(e[0]+':00-05:00'),n:e[1]+' '+e[2]+' · '+e[3]}));
+function cd(){const now=new Date();const nx=t1.find(x=>x.t>now);if(!nx){document.getElementById('cd').textContent='Ask for v4';return}let s=Math.floor((nx.t-now)/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;document.getElementById('cd').textContent=`${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;document.getElementById('cdname').textContent=nx.n}
+cd();setInterval(cd,1000);
+// blackout list
+document.getElementById('blk').innerHTML=[["Wed Dec 9","1:58–2:02 PM","FOMC statement"],["Wed Dec 9","2:28–2:32 PM","Presser (some firms)"],["Thu Dec 10","8:28–8:32 AM","CPI"],["Tue Dec 15","8:28–8:32 AM","PPI (some firms)"]].map(b=>`<div class="sc h"><b>${b[0]} ${b[1]}</b> · ${b[2]}</div>`).join('')+'<p class="src">Assumes a ±2 min window. Adjust to your firm.</p>';
+
+Chart.defaults.color='#93a1b5';Chart.defaults.borderColor='#243045';
+new Chart(reactChart,{type:'bar',data:{labels:['Nasdaq 100','S&P 500','Dow','10Y yield (bp)','VIX %'],datasets:[{data:[-2.6,-1.5,-0.8,-6,17.7],backgroundColor:['#ff5c6c','#ff5c6c','#ff5c6c','#3ddc97','#ffa940']}]},options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'% change (yield in bp)'}}}}});
+new Chart(fedChart,{type:'doughnut',data:{labels:['+25bp','Hold','+50bp'],datasets:[{data:[94.6,2.8,2.6],backgroundColor:['#4f8cff','#3ddc97','#ff5c6c'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});
+new Chart(cpiChart,{type:'bar',data:{labels:['Sep','Oct','Nov (cons.)'],datasets:[{label:'Headline m/m %',data:[0.6,0.4,-0.05],backgroundColor:'#ffa940'},{label:'Core m/m %',data:[0.3,0.3,0.2],backgroundColor:'#b37feb'}]},options:{plugins:{legend:{position:'bottom'}}}});
+document.getElementById('score').innerHTML=[["ISM Services",55.8,54.5,"Beat"],["NFP (K)",-6,88,"Miss"],["Unemployment",4.0,4.1,"Beat"],["AHE m/m",0.2,0.3,"Soft"]].map(s=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)"><span>${s[0]}</span><span>${s[1]} vs ${s[2]} <span class="pill ${s[3]==='Miss'?'t1':s[3]==='Soft'?'t2':'t3'}">${s[3]}</span></span></div>`).join('')+'<p class="src">Read: growth data is mixed, the labor market is softening, and inflation is the swing factor.</p>';
+
+// releases
+const R=[["CPI","Inflation","Tier 1","8:30 · mid-month","Consumer prices. Core = ex food & energy.","Core m/m vs consensus; supercore services. Hot = NQ down."],
+["Core PCE","Inflation","Tier 1","8:30 · month-end","The Fed's preferred gauge (2% target).","Usually predictable after CPI/PPI; surprises still matter."],
+["PPI","Inflation","Tier 2","8:30 · near CPI","Producer/wholesale prices.","Feeds PCE estimates; can reverse on details."],
+["NFP","Jobs","Tier 1","8:30 · 1st Fri","Payrolls + unemployment + wages.","Headline vs revisions vs wages often disagree, so expect whipsaws."],
+["JOLTS","Jobs","Tier 2","10:00 · early month","Job openings & quits.","Lagging, but the Fed watches openings per unemployed."],
+["ADP","Jobs","Tier 3","8:15 · Wed before NFP","Private payroll estimate.","Weak NFP predictor."],
+["Jobless Claims","Jobs","Tier 2","8:30 · every Thu","Weekly new unemployment filings.","Matters more now that the labor market is cracking."],
+["ISM Manufacturing","Business surveys","Tier 2","10:00 · 1st biz day","Factory PMI; 50 = line.","Prices paid & employment subindexes."],
+["ISM Services","Business surveys","Tier 2","10:00 · ~3rd biz day","Services PMI; bigger part of economy.","Dec 3: 55.8 headline but employment 48.9."],
+["S&P Global PMI","Business surveys","Tier 3","9:45 · flash late month","Separate PMI survey.","Can disagree with ISM."],
+["Regional Fed surveys","Business surveys","Tier 3","Various","Empire, Philly, Richmond, Chicago.","Early reads on ISM."],
+["Retail Sales","Consumer","Tier 2","8:30 · mid-month","Consumer spending at stores/online.","Control group & ex-autos."],
+["UMich Sentiment","Consumer","Tier 3","10:00 · prelim & final","Consumer survey.","1y & 5y inflation expectations matter most."],
+["Conference Board","Consumer","Tier 3","10:00 · month-end","Consumer confidence.","Labor differential (jobs plentiful vs hard to get)."],
+["GDP","Growth","Tier 2","8:30 · quarterly","Total output; advance/second/third.","Advance print moves most."],
+["FOMC decision","Fed","Tier 1","2:00 · 8x/yr","Rate decision + statement (+ dots 4x/yr).","Dots & dissents > the hike itself when priced."],
+["FOMC presser","Fed","Tier 1","2:30","Chair Q&A.","Reverses 2:00 move often. Warsh is new, so his reaction patterns are less known."],
+["FOMC minutes","Fed","Tier 3","2:00 · 3 wks later","Meeting debate detail.","Dec meeting minutes due Dec 30."]];
+const fg=document.getElementById('fg');[...new Set(R.map(r=>r[1]))].forEach(g=>fg.innerHTML+=`<option>${g}</option>`);
+function drawR(){const q=document.getElementById('q').value.toLowerCase(),g=fg.value,im=document.getElementById('fi').value;document.getElementById('rels').innerHTML=R.filter(r=>(!q||r.join(' ').toLowerCase().includes(q))&&(!g||r[1]===g)&&(!im||r[2]===im)).map(r=>`<div class="card rel" onclick="this.classList.toggle('open')"><div style="display:flex;justify-content:space-between"><h3>${r[0]}</h3><span class="pill ${r[2]==='Tier 1'?'t1':r[2]==='Tier 2'?'t2':'t3'}">${r[2]}</span></div><div class="mut" style="font-size:13px">${r[1]} · ${r[3]}</div><div style="font-size:14px;margin-top:6px">${r[4]}</div><div class="more">▶ ${r[5]}</div><div class="mut" style="font-size:11px;margin-top:6px">tap for what moves it</div></div>`).join('')}
+['q','fg','fi'].forEach(i=>document.getElementById(i).oninput=drawR);drawR();
+new Chart(impChart,{type:'bar',data:{labels:['FOMC','CPI','NFP','Core PCE','PPI','ISM Svcs','Retail','GDP','Claims','JOLTS','UMich'],datasets:[{data:[10,9.5,9,7.5,6.5,6,6,5.5,5,4.5,3.5],backgroundColor:'#4f8cff'}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{max:10}}}});
+
+// regimes
+const RG={inf:["The market fears inflation and more hikes. Strong data = more hikes = bad for stocks.",[["Hot CPI/PCE","↑↑","NQ ↓↓ ES ↓","Hike odds rise"],["Strong NFP","↑","↓","Supports more hikes"],["Weak NFP","↓","↑ (usually)","Fewer hikes"],["Hot ISM prices","↑","↓","Pipeline inflation"]]],
+gro:["The market fears recession. Weak data = bad, even if yields fall.",[["Weak NFP/claims","↓","↓","Earnings risk > rate relief"],["Strong data","↑","↑","Soft-landing hopes"],["Soft CPI","↓","↑ mild","Room to ease"],["Weak ISM","↓","↓","Contraction signal"]]],
+stag:["Now (Dec 2026): inflation is still ~3.7% and the Fed is hiking, but jobs just went negative. Both fears are live, so reactions are less predictable and reversals more common. Friday showed it: yields fell on weak jobs, yet NQ still dropped 2.6% on AI news.",[["Hot CPI Thu","↑↑","NQ ↓↓","Worst case: hikes into a weak economy"],["Soft CPI Thu","↓","↑↑","Best case: cycle-end hopes"],["Hawkish dots Wed","↑","↓","Policy-error fear"],["Weak claims Thu","↓","Mixed","Growth fear vs rate relief"]]]};
+function drawRG(k){document.querySelectorAll('[data-r]').forEach(b=>b.className=b.dataset.r===k?'btn':'btn g');document.getElementById('rdesc').textContent=RG[k][0];document.querySelector('#rtab tbody').innerHTML=RG[k][1].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>drawRG(b.dataset.r));drawRG('stag');
+
+// calcs
+function dcalc(){const v=+dc.value*+dn.value*+dp.value,dd=+document.getElementById('dd').value,p=Math.min(100,v/dd*100);document.getElementById('dres').innerHTML=`<div class="stat"><div class="k">Spike exposure</div><div class="v ${p>50?'dn':''}">$${v.toLocaleString()}</div><div class="s">${p.toFixed(0)}% of your remaining drawdown</div></div><div class="bar"><div style="width:${p}%;background:${p>50?'var(--red)':p>25?'var(--org)':'var(--grn)'}"></div></div><p class="mut" style="font-size:13px">${p>50?'Too big. One bad print could end the account. Size down or stand aside.':p>25?'Risky. Consider micros.':'Manageable, but still respect the blackout.'}</p>`}
+['dc','dn','dp','dd'].forEach(i=>document.getElementById(i).oninput=dcalc);dcalc();
+function scalc(){const v=+sc2.value*+sn.value*+st.value*2*+sr.value;document.getElementById('sres').innerHTML=`<div class="stat"><div class="k">Slippage cost (entry + exit)</div><div class="v dn">$${v.toLocaleString()}</div><div class="s">vs ~$${(+sc2.value*+sn.value*2*+sr.value).toLocaleString()} at 1 tick in normal conditions</div></div>`}
+['sc2','sn','st','sr'].forEach(i=>document.getElementById(i).oninput=scalc);scalc();
+
+// playbook
+const PB={b:["Check today's calendar & forecast","Confirm firm blackout window","Flat or reduced size 5 min before","Cancel resting orders near price","Mark overnight high/low & key levels","Know the scenario map (hot/soft)"],d:["No market orders in first 30–90s","Watch DOM depth return","Wait for 5m candle close","Check 10Y yield direction confirms","Let first spike fail or hold"],a:["Trade the second move with a limit","Stop beyond spike extreme","Size based on drawdown calculator","Log trade in Journal tab","Note how the regime reacted"]};
+let ck=JSON.parse(localStorage.getItem('pb')||'{}');
+document.querySelectorAll('[data-k]').forEach(d=>{const k=d.dataset.k;d.innerHTML=PB[k].map((t,i)=>`<label><input type="checkbox" data-id="${k}${i}" ${ck[k+i]?'checked':''}> ${t}</label>`).join('')});
+document.querySelectorAll('.chk input').forEach(c=>c.onchange=()=>{ck[c.dataset.id]=c.checked;localStorage.setItem('pb',JSON.stringify(ck))});
+rst.onclick=()=>{localStorage.removeItem('pb');document.querySelectorAll('.chk input').forEach(c=>c.checked=false);ck={}};
+new Chart(sessChart,{type:'bar',data:{labels:['Asia','London','NY pre-mkt','NY cash'],datasets:[{data:[[18,27],[27,32],[32,33.5],[33.5,40]],backgroundColor:['#b37feb','#36cfc9','#ffa940','#4f8cff']}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{min:18,max:41,ticks:{stepSize:2,callback:v=>{const h=v%24;return (h%12||12)+(h<12?'a':'p')}}}}}});
+
+// journal
+let J=JSON.parse(localStorage.getItem('jr')||'[]');jd.valueAsDate=new Date();let jc;
+function drawJ(){localStorage.setItem('jr',JSON.stringify(J));document.querySelector('#jtab tbody').innerHTML=J.map((e,i)=>`<tr><td>${e.d}</td><td>${e.e}</td><td>${e.i}</td><td>${e.a}</td><td>${e.f}</td><td class="${e.p>=0?'up':'dn'}">$${e.p}</td><td class="mut">${e.n}</td><td><button class="btn g" onclick="J.splice(${i},1);drawJ()">✕</button></td></tr>`).join('');
+if(!J.length){jstats.textContent='No entries yet.';return}const tot=J.reduce((s,e)=>s+e.p,0),w=J.filter(e=>e.p>0).length,pl=J.filter(e=>e.f==='Yes');const byA={};J.forEach(e=>byA[e.a]=(byA[e.a]||0)+e.p);
+jstats.innerHTML=`<div class="grid g3"><div class="stat"><div class="k">Net</div><div class="v ${tot>=0?'up':'dn'}">$${tot}</div></div><div class="stat"><div class="k">Win rate</div><div class="v">${(w/J.length*100).toFixed(0)}%</div></div><div class="stat"><div class="k">Followed plan</div><div class="v">${(pl.length/J.length*100).toFixed(0)}%</div></div></div>`;
+jc&&jc.destroy();jc=new Chart(jChart,{type:'bar',data:{labels:Object.keys(byA),datasets:[{label:'P&L by approach',data:Object.values(byA),backgroundColor:Object.values(byA).map(v=>v>=0?'#3ddc97':'#ff5c6c')}]},options:{plugins:{legend:{display:false}}}})}
+jadd.onclick=()=>{J.unshift({d:jd.value,e:je.value,i:ji.value,a:ja.value,f:jf.value,p:+jp.value||0,n:jn.value.replace(/</g,'')});jp.value='';jn.value='';drawJ()};
+jexp.onclick=()=>{const c='date,event,inst,approach,plan,pnl,notes\n'+J.map(e=>[e.d,e.e,e.i,e.a,e.f,e.p,'"'+e.n+'"'].join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c]));a.download='news_journal.csv';a.click()};drawJ();
+
+// TradingView
+function tv(id,src,cfg){const c=document.getElementById(id);c.innerHTML='<div class="tradingview-widget-container" style="height:100%"><div class="tradingview-widget-container__widget" style="height:100%"></div></div>';const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+src+'.js';s.async=true;s.innerHTML=JSON.stringify(cfg);c.firstChild.appendChild(s)}
+function mini(id,sym){tv(id,'symbol-overview',{symbols:[[sym]],colorTheme:'dark',autosize:true,chartType:'area',dateRanges:['1d|5','5d|30','1m|60','3m|1D'],isTransparent:true})}
+function loadLive(){
+tv('tv-tape','ticker-tape',{symbols:[{proName:'FOREXCOM:SPXUSD',title:'S&P 500'},{proName:'FOREXCOM:NSXUSD',title:'Nasdaq 100'},{proName:'TVC:US10Y',title:'US 10Y'},{proName:'TVC:US02Y',title:'US 2Y'},{proName:'TVC:DXY',title:'DXY'},{proName:'TVC:VIX',title:'VIX'},{proName:'TVC:GOLD',title:'Gold'},{proName:'TVC:USOIL',title:'WTI'},{proName:'BITSTAMP:BTCUSD',title:'BTC'},{proName:'NASDAQ:NVDA',title:'NVDA'}],colorTheme:'dark',isTransparent:true,displayMode:'adaptive'});
+tv('tv-chart','advanced-chart',{autosize:true,symbol:'FOREXCOM:NSXUSD',interval:'5',timezone:'America/New_York',theme:'dark',style:'1',allow_symbol_change:true,studies:['STD;VWAP']});
+tv('tv-cal','events',{colorTheme:'dark',isTransparent:true,width:'100%',height:'100%',importanceFilter:'0,1',countryFilter:'us'});
+tv('tv-news','timeline',{feedMode:'market',market:'index',colorTheme:'dark',isTransparent:true,width:'100%',height:'100%'});
+mini('tv-tnx','TVC:US10Y');mini('tv-dxy','TVC:DXY');mini('tv-vix','TVC:VIX')}
+</script></body></html>
